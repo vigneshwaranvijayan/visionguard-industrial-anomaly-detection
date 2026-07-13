@@ -1,0 +1,26 @@
+model:
+  backbone: resnet18
+  pretrained: true
+  image_size: 256
+  batch_size: 8
+  coreset_ratio: 0.10
+  max_memory_patches: 2500
+  coreset_strategy: random
+  embedding_layers:
+    - layer2
+    - layer3
+  score_quantile: 0.995
+  seed: 42
+
+quality:
+  min_brightness: 25.0
+  max_brightness: 235.0
+  min_contrast: 12.0
+  min_sharpness: 8.0
+  max_dark_fraction: 0.75
+  max_bright_fraction: 0.75
+
+decision:
+  inspect_multiplier: 1.0
+  reject_multiplier: 1.35
+  mask_multiplier: 1.0

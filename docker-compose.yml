@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      VISIONGUARD_MODEL_PATH: /app/artifacts/patchcore.pt
+      VISIONGUARD_CONFIG_PATH: /app/configs/mvp.yaml
+    volumes:
+      - ./artifacts:/app/artifacts:ro
